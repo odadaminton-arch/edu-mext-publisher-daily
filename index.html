@@ -3,45 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>初等教育デイリー｜文科省・4大学・教育出版社まとめ</title>
-  <meta name="description" content="文部科学省・筑波大・千葉大・東大・東京学芸大・教育出版社の初等教育最新情報を毎日19時に約1,500字で要約して届けるWebアプリ" />
+  <title>初等教育デイリー｜文科省・4大学・出版社・社会科特集</title>
+  <meta name="description" content="文部科学省・筑波大・千葉大・東大・東京学芸大・教育出版社の初等教育情報と、毎回特集の社会科トピック＆研究成果を毎日19時に約1,500字で要約して届けるWebアプリ" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="初等教育デイリー" />
-  <meta name="theme-color" content="#1b365d" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231b365d'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>教</text></svg>" />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%2310b981'/><circle cx='78' cy='22' r='12' fill='%23fde047'/><text x='50' y='67' font-size='48' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>教</text></svg>" />
   <style>
     :root {
-      --bg: #f5f7fa;
+      --bg: #f0fdf4;
+      --bg-dot: #bbf7d0;
       --surface: #ffffff;
-      --primary: #1b365d;
-      --primary-light: #2b548a;
-      --accent: #0f766e;
-      --text: #1f2937;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.1);
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: #d1fae5;
+      --lime: #84cc16;
+      --lime-dark: #65a30d;
+      --accent: #0d9488;
+      --sunny: #facc15;
+      --text: #14532d;
+      --text-body: #1f2937;
+      --text-muted: #4b7059;
+      --border: #bbf7d0;
+      --radius: 20px;
+      --shadow-pop: 0 6px 0 #bbf7d0, 0 10px 22px rgba(16, 185, 129, 0.1);
+      --shadow-pop-hover: 0 10px 0 #86efac, 0 16px 28px rgba(16, 185, 129, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Zen Maru Gothic", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1.4px, transparent 1.4px);
+      background-size: 22px 22px;
+      color: var(--text-body);
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary) 0%, #102542 100%);
+      background: linear-gradient(125deg, #10b981 0%, #22c55e 52%, #14b8a6 100%);
       color: #fff;
-      padding: 26px 20px 22px;
+      padding: 20px 20px 22px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      border-bottom: 4px solid #a3e635;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22);
     }
 
     .header-inner {
@@ -57,32 +66,42 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: #fef08a;
+      color: #065f46;
+      border: 3px solid #ffffff;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 20px;
+      font-weight: 900;
+      font-size: 22px;
+      box-shadow: 0 4px 0 rgba(6, 95, 70, 0.25);
+      transform: rotate(-4deg);
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .brand-logo {
+      transform: rotate(4deg) scale(1.06);
     }
 
     .brand h1 {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.25;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+      text-shadow: 0 2px 0 rgba(6, 95, 70, 0.22);
     }
 
     .brand p {
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.82);
-      margin-top: 2px;
+      color: #ecfdf5;
+      margin-top: 3px;
+      font-weight: 600;
     }
 
     .search-box {
@@ -94,47 +113,152 @@
 
     .search-box input {
       width: 100%;
-      padding: 10px 14px 10px 38px;
+      padding: 11px 16px 11px 40px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.94);
+      color: #064e3b;
       font-size: 14px;
+      font-weight: 600;
       outline: none;
-      transition: background 0.2s, border-color 0.2s;
+      box-shadow: 0 4px 0 rgba(6, 95, 70, 0.16);
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
     }
 
-    .search-box input::placeholder { color: rgba(255, 255, 255, 0.72); }
+    .search-box input::placeholder { color: #6b9080; font-weight: 500; }
     .search-box input:focus {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(255, 255, 255, 0.55);
+      border-color: #fde047;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 rgba(6, 95, 70, 0.22);
     }
 
     .search-icon {
       position: absolute;
-      left: 13px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      opacity: 0.85;
-      font-size: 14px;
+      font-size: 15px;
       pointer-events: none;
     }
 
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 26px 20px 72px;
     }
 
     .status-banner {
       display: none;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e40af;
-      padding: 12px 16px;
-      border-radius: 10px;
+      background: #ecfdf5;
+      border: 2px dashed #34d399;
+      color: #065f46;
+      padding: 12px 18px;
+      border-radius: 16px;
       font-size: 13px;
-      margin-bottom: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* Dedicated Social Studies Spotlight Banner (Pop Lime & Mint) */
+    .social-spotlight-banner {
+      background: linear-gradient(135deg, #ecfccb 0%, #d9f99d 45%, #fef9c3 100%);
+      border: 3px solid #65a30d;
+      border-radius: 24px;
+      padding: 22px 26px;
+      margin-bottom: 28px;
+      box-shadow: 0 7px 0 #a3e635, 0 14px 26px rgba(101, 163, 13, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-spotlight-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #15803d;
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 3px 0 #14532d;
+    }
+
+    .social-spotlight-banner h2 {
+      font-size: 19px;
+      font-weight: 900;
+      color: #14532d;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .social-col {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #bef264;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #1f2937;
+      box-shadow: 0 3px 0 rgba(132, 204, 22, 0.25);
+    }
+
+    .social-col strong {
+      display: inline-block;
+      font-size: 12px;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .social-banner-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .social-open-btn {
+      border: none;
+      background: #10b981;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #047857;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
+    }
+
+    .social-open-btn:hover {
+      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #047857;
+    }
+
+    .social-open-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #047857;
     }
 
     .meta-bar {
@@ -148,79 +272,102 @@
 
     .meta-stats {
       font-size: 13px;
+      font-weight: 700;
       color: var(--text-muted);
       display: flex;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .meta-stats span {
+      background: #ffffff;
+      border: 2px solid #bbf7d0;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .filter-panel {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #bbf7d0;
+      border-radius: 20px;
+      padding: 14px 16px 6px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 0 #dcfce7;
     }
 
     .filter-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
     .filter-label {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 800;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 4px 10px;
+      border-radius: 999px;
       margin-right: 4px;
     }
 
     .filter-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 5px 12px;
+      border: 2px solid #bbf7d0;
+      border-bottom-width: 4px;
+      background: #ffffff;
+      color: #14532d;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.14s ease;
     }
 
     .filter-btn:hover {
-      border-color: var(--primary-light);
-      color: var(--primary);
+      border-color: #34d399;
+      background: #ecfdf5;
+      transform: translateY(-1px);
     }
 
     .filter-btn.active {
-      background: var(--primary);
+      background: #10b981;
       color: #fff;
-      border-color: var(--primary);
+      border-color: #059669;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.28);
     }
 
     .org-filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: #65a30d;
+      border-color: #4d7c0f;
       color: #fff;
     }
 
     .list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 22px;
       margin-top: 20px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
       padding: 22px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-pop);
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-      border-color: #cbd5e1;
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-pop-hover);
+      border-color: #34d399;
     }
 
     .card-top {
@@ -233,119 +380,197 @@
 
     .badge {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: #e0f2fe;
-      color: #0369a1;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: #d1fae5;
+      color: #047857;
     }
 
-    .badge[data-cat="ICT・GIGAスクール"] { background: #ede9fe; color: #5b21b6; }
-    .badge[data-cat="児童指導・学級経営"] { background: #fef3c7; color: #92400e; }
-    .badge[data-cat="教科書・教材・教育書"] { background: #fce7f3; color: #9d174d; }
-    .badge[data-cat="大学研究・実践論文"] { background: #e0e7ff; color: #3730a3; }
-    .badge[data-cat="教員・働き方改革"] { background: #dcfce7; color: #166534; }
+    .badge[data-cat="社会科・公民・地域"] { background: #fef08a; color: #854d0e; }
+    .badge[data-cat="ICT・GIGAスクール"] { background: #ccfbf1; color: #0f766e; }
+    .badge[data-cat="児童指導・学級経営"] { background: #ffedd5; color: #c2410c; }
+    .badge[data-cat="教科書・教材・教育書"] { background: #fce7f3; color: #be185d; }
+    .badge[data-cat="大学研究・実践論文"] { background: #e0e7ff; color: #4338ca; }
+    .badge[data-cat="教員・働き方改革"] { background: #dcfce7; color: #15803d; }
 
     .org-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       margin-bottom: 10px;
     }
 
     .org-tag {
       font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #e2e8f0;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1.5px solid #bbf7d0;
     }
 
-    .org-tag[data-org="文部科学省"] { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-    .org-tag[data-org="筑波大学"] { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
-    .org-tag[data-org="千葉大学"] { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
-    .org-tag[data-org="東京大学"] { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
-    .org-tag[data-org="東京学芸大学"] { background: #fef9c3; color: #854d0e; border-color: #fde047; }
-    .org-tag[data-org="東京書籍"] { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-    .org-tag[data-org="明治図書"] { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
-    .org-tag[data-org="光村図書"] { background: #fdf4ff; color: #86198f; border-color: #f0abfc; }
+    .org-tag[data-org="文部科学省"] { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .org-tag[data-org="筑波大学"] { background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; }
+    .org-tag[data-org="千葉大学"] { background: #ffe4e6; color: #be123c; border-color: #fecdd3; }
+    .org-tag[data-org="東京大学"] { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .org-tag[data-org="東京学芸大学"] { background: #fef9c3; color: #a16207; border-color: #fde047; }
+    .org-tag[data-org="東京書籍"] { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+    .org-tag[data-org="明治図書"] { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+    .org-tag[data-org="光村図書"] { background: #fae8ff; color: #a21caf; border-color: #f0abfc; }
 
     .card-date {
       font-size: 12px;
+      font-weight: 700;
       color: var(--text-muted);
     }
 
     .card h2 {
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 16.5px;
+      font-weight: 800;
       line-height: 1.45;
-      color: #0f172a;
+      color: #14532d;
       margin-bottom: 10px;
     }
 
     .card-lead {
       font-size: 13.5px;
-      color: #475569;
+      color: #374151;
       line-height: 1.65;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex: 1;
     }
 
-    .card-highlights {
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 10px 12px 10px 24px;
+    .card-social-mini {
+      background: #f7fee7;
+      border: 2px dashed #a3e635;
+      border-radius: 12px;
+      padding: 8px 12px;
       margin-bottom: 14px;
-      font-size: 12.5px;
-      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      color: #365314;
     }
 
-    .card-highlights li { margin-bottom: 4px; }
-    .card-highlights li:last-child { margin-bottom: 0; }
+    .card-social-mini strong {
+      color: #4d7c0f;
+      margin-right: 4px;
+    }
 
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
+      border-top: 2px dotted #dcfce7;
       font-size: 12px;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
     .bookmark-btn {
-      background: transparent;
-      border: none;
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
       cursor: pointer;
       font-size: 16px;
-      padding: 4px 6px;
-      border-radius: 6px;
-      color: #94a3b8;
-      transition: color 0.15s, background 0.15s;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #86efac;
+      display: grid;
+      place-items: center;
+      transition: transform 0.15s, background 0.15s, color 0.15s;
     }
 
-    .bookmark-btn:hover { background: #f1f5f9; }
-    .bookmark-btn.saved { color: #d97706; }
+    .bookmark-btn:hover {
+      transform: scale(1.12);
+      background: #dcfce7;
+    }
+
+    .bookmark-btn.saved {
+      background: #fef08a;
+      border-color: #facc15;
+      color: #ca8a04;
+    }
+
+    /* Pagination */
+    .pagination-wrap {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .page-btn {
+      min-width: 42px;
+      height: 42px;
+      padding: 0 14px;
+      border: 2px solid #86efac;
+      border-bottom-width: 4px;
+      background: #ffffff;
+      color: #14532d;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: #ecfdf5;
+      border-color: #10b981;
+      transform: translateY(-2px);
+    }
+
+    .page-btn.active {
+      background: #10b981;
+      color: #fff;
+      border-color: #047857;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .page-info {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #ffffff;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #bbf7d0;
+    }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
       padding: 64px 20px;
       background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px dashed var(--border);
+      border-radius: 24px;
+      border: 3px dashed #86efac;
       color: var(--text-muted);
+      font-weight: 700;
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(4px);
+      background: rgba(6, 78, 59, 0.52);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -360,11 +585,12 @@
       width: 100%;
       max-width: 820px;
       max-height: 92vh;
-      border-radius: 16px;
+      border-radius: 24px;
+      border: 3px solid #34d399;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 48px rgba(6, 78, 59, 0.28);
     }
 
     .modal-toolbar {
@@ -372,8 +598,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 14px 22px;
-      border-bottom: 1px solid var(--border);
-      background: #f8fafc;
+      border-bottom: 2px solid #d1fae5;
+      background: #ecfdf5;
       gap: 10px;
       flex-wrap: wrap;
     }
@@ -385,34 +611,42 @@
     }
 
     .tool-btn {
-      border: 1px solid var(--border);
+      border: 2px solid #a7f3d0;
+      border-bottom-width: 3px;
       background: #fff;
-      color: var(--text);
-      padding: 5px 11px;
-      border-radius: 8px;
+      color: #065f46;
+      padding: 5px 12px;
+      border-radius: 999px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .tool-btn:hover { background: #f1f5f9; }
+    .tool-btn:hover { background: #d1fae5; }
     .tool-btn.active {
-      background: var(--primary);
+      background: #10b981;
       color: #fff;
-      border-color: var(--primary);
+      border-color: #059669;
     }
 
     .close-btn {
-      border: none;
-      background: #e2e8f0;
-      color: #334155;
-      width: 32px;
-      height: 32px;
+      border: 2px solid #6ee7b7;
+      background: #ffffff;
+      color: #047857;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      font-size: 18px;
+      font-size: 20px;
+      font-weight: 800;
       cursor: pointer;
       display: grid;
       place-items: center;
+    }
+
+    .close-btn:hover {
+      background: #10b981;
+      color: #fff;
+      border-color: #059669;
     }
 
     .modal-content {
@@ -426,51 +660,80 @@
 
     .modal-title {
       font-size: 1.42em;
-      font-weight: 800;
+      font-weight: 900;
       line-height: 1.4;
-      color: #0f172a;
+      color: #14532d;
       margin: 12px 0 14px;
     }
 
     .modal-lead {
-      background: #f8fafc;
-      border-left: 4px solid var(--primary);
-      padding: 14px 16px;
-      border-radius: 0 8px 8px 0;
-      color: #334155;
+      background: #f0fdf4;
+      border-left: 5px solid #10b981;
+      padding: 14px 18px;
+      border-radius: 0 14px 14px 0;
+      color: #1f2937;
       margin-bottom: 20px;
       font-size: 0.95em;
+      font-weight: 500;
     }
 
+    .modal-social-box {
+      background: linear-gradient(135deg, #f7fee7 0%, #fef9c3 100%);
+      border: 2px solid #84cc16;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 0 #d9f99d;
+    }
+
+    .modal-social-box h4 {
+      font-size: 0.98em;
+      color: #365314;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .modal-social-box p {
+      font-size: 0.9em;
+      color: #1f2937;
+      margin-bottom: 8px;
+      line-height: 1.7;
+    }
+
+    .modal-social-box p:last-child { margin-bottom: 0; }
+
     .highlights-box {
-      background: #f0fdfa;
-      border: 1px solid #99f6e4;
-      border-radius: 10px;
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      border-radius: 16px;
       padding: 14px 18px;
       margin-bottom: 24px;
     }
 
     .highlights-box h4 {
-      font-size: 0.9em;
-      color: #0f766e;
+      font-size: 0.92em;
+      color: #047857;
       margin-bottom: 8px;
+      font-weight: 800;
     }
 
     .highlights-box ul {
       padding-left: 20px;
       font-size: 0.92em;
-      color: #134e4a;
+      color: #064e3b;
     }
 
     .highlights-box li { margin-bottom: 4px; }
 
     .article-body h3 {
       font-size: 1.12em;
-      font-weight: 700;
-      color: var(--primary);
+      font-weight: 800;
+      color: #047857;
       margin: 26px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 12px;
+      background: #ecfdf5;
+      border-left: 5px solid #10b981;
+      border-radius: 0 10px 10px 0;
     }
 
     .article-body p {
@@ -480,37 +743,33 @@
     }
 
     .article-body a.inline-source-link {
-      color: var(--primary-light);
+      color: #059669;
       text-decoration: underline;
+      text-decoration-thickness: 2px;
       text-underline-offset: 3px;
-      font-weight: 500;
+      font-weight: 700;
     }
 
-    .article-body a.inline-source-link:hover {
-      color: var(--accent);
-    }
+    .article-body a.inline-source-link:hover { color: #65a30d; }
 
     .source-box {
       margin-top: 28px;
       padding: 16px 18px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: #f0fdf4;
+      border: 2px solid #bbf7d0;
+      border-radius: 16px;
       font-size: 13px;
-      color: #475569;
+      color: #374151;
     }
 
     .source-box h4 {
-      color: #0f172a;
+      color: #14532d;
       margin-bottom: 10px;
       font-size: 13.5px;
+      font-weight: 800;
     }
 
-    .source-box ul {
-      list-style: none;
-      padding-left: 0;
-    }
-
+    .source-box ul { list-style: none; padding-left: 0; }
     .source-box li {
       margin-bottom: 8px;
       display: flex;
@@ -520,7 +779,8 @@
     }
 
     .source-box a {
-      color: var(--primary-light);
+      color: #059669;
+      font-weight: 600;
       text-decoration: none;
       word-break: break-all;
     }
@@ -529,12 +789,13 @@
     .related-box {
       margin-top: 28px;
       padding-top: 22px;
-      border-top: 1px solid var(--border);
+      border-top: 2px dashed #bbf7d0;
     }
 
     .related-box h4 {
-      font-size: 14.5px;
-      color: #0f172a;
+      font-size: 15px;
+      font-weight: 800;
+      color: #14532d;
       margin-bottom: 12px;
     }
 
@@ -545,18 +806,18 @@
     }
 
     .related-item {
-      border: 1px solid var(--border);
+      border: 2px solid #d1fae5;
       background: #ffffff;
-      border-radius: 10px;
-      padding: 12px 15px;
+      border-radius: 14px;
+      padding: 12px 16px;
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s, transform 0.15s;
     }
 
     .related-item:hover {
-      border-color: var(--primary-light);
-      background: #f8fafc;
-      transform: translateX(2px);
+      border-color: #10b981;
+      background: #f0fdf4;
+      transform: translateX(4px);
     }
 
     .related-meta {
@@ -570,14 +831,14 @@
     }
 
     .related-reason {
-      color: var(--accent);
-      font-weight: 600;
+      color: #059669;
+      font-weight: 800;
     }
 
     .related-title {
       font-size: 14px;
-      font-weight: 700;
-      color: #0f172a;
+      font-weight: 800;
+      color: #14532d;
       line-height: 1.45;
     }
 
@@ -593,8 +854,8 @@
       <div class="brand">
         <div class="brand-logo">教</div>
         <div>
-          <h1>初等教育デイリー</h1>
-          <p>文科省・筑波大・千葉大・東大・東京学芸大・教育出版社の最新情報を毎日19:00に約1,500字で要約</p>
+          <h1>初等教育デイリー 🌱</h1>
+          <p>文科省・4大学・教育出版社＋毎回特集「社会科トピック＆研究成果」を毎日19:00更新</p>
         </div>
       </div>
       <div class="search-box">
@@ -607,40 +868,52 @@
   <main class="container">
     <div id="statusBanner" class="status-banner"></div>
 
-    <div class="meta-bar">
+    <!-- 毎回特集：本日の社会科トピック＆研究成果 -->
+    <section id="socialSpotlightBanner" class="social-spotlight-banner" style="display:none;"></section>
+
+    <div class="meta-bar" id="listTopAnchor">
       <div class="meta-stats">
         <span id="articleCount">レポート数: 読み込み中...</span>
         <span id="lastUpdated">最終更新: -</span>
       </div>
     </div>
 
-    <div class="filter-row" id="categoryFilters">
-      <span class="filter-label">分野:</span>
-      <button class="filter-btn active" data-category="すべて">すべて</button>
-      <button class="filter-btn" data-category="学習指導要領・教育課程">学習指導要領・教育課程</button>
-      <button class="filter-btn" data-category="大学研究・実践論文">大学研究・実践論文</button>
-      <button class="filter-btn" data-category="ICT・GIGAスクール">ICT・GIGAスクール</button>
-      <button class="filter-btn" data-category="児童指導・学級経営">児童指導・学級経営</button>
-      <button class="filter-btn" data-category="教科書・教材・教育書">教科書・教材・教育書</button>
-      <button class="filter-btn" data-category="教員・働き方改革">教員・働き方改革</button>
-      <button class="filter-btn" data-category="ブックマーク">★ 保存済み</button>
-    </div>
+    <div class="filter-panel">
+      <div class="filter-row" id="categoryFilters">
+        <span class="filter-label">📂 分野</span>
+        <button class="filter-btn active" data-category="すべて">すべて</button>
+        <button class="filter-btn" data-category="社会科・公民・地域">🌍 社会科・公民・地域</button>
+        <button class="filter-btn" data-category="学習指導要領・教育課程">学習指導要領・教育課程</button>
+        <button class="filter-btn" data-category="大学研究・実践論文">大学研究・実践論文</button>
+        <button class="filter-btn" data-category="ICT・GIGAスクール">ICT・GIGAスクール</button>
+        <button class="filter-btn" data-category="児童指導・学級経営">児童指導・学級経営</button>
+        <button class="filter-btn" data-category="教科書・教材・教育書">教科書・教材・教育書</button>
+        <button class="filter-btn" data-category="教員・働き方改革">教員・働き方改革</button>
+        <button class="filter-btn" data-category="ブックマーク">★ 保存済み</button>
+      </div>
 
-    <div class="filter-row" id="orgFilters">
-      <span class="filter-label">情報源:</span>
-      <button class="filter-btn org-filter-btn active" data-org="すべて">すべて</button>
-      <button class="filter-btn org-filter-btn" data-org="文部科学省">文部科学省</button>
-      <button class="filter-btn org-filter-btn" data-org="筑波大学">筑波大学</button>
-      <button class="filter-btn org-filter-btn" data-org="千葉大学">千葉大学</button>
-      <button class="filter-btn org-filter-btn" data-org="東京大学">東京大学</button>
-      <button class="filter-btn org-filter-btn" data-org="東京学芸大学">東京学芸大学</button>
-      <button class="filter-btn org-filter-btn" data-org="東京書籍">東京書籍</button>
-      <button class="filter-btn org-filter-btn" data-org="明治図書">明治図書</button>
-      <button class="filter-btn org-filter-btn" data-org="光村図書">光村図書</button>
-      <button class="filter-btn org-filter-btn" data-org="東洋館出版社">東洋館出版社</button>
+      <div class="filter-row" id="orgFilters">
+        <span class="filter-label">🏛️ 情報源</span>
+        <button class="filter-btn org-filter-btn active" data-org="すべて">すべて</button>
+        <button class="filter-btn org-filter-btn" data-org="文部科学省">文部科学省</button>
+        <button class="filter-btn org-filter-btn" data-org="筑波大学">筑波大学</button>
+        <button class="filter-btn org-filter-btn" data-org="千葉大学">千葉大学</button>
+        <button class="filter-btn org-filter-btn" data-org="東京大学">東京大学</button>
+        <button class="filter-btn org-filter-btn" data-org="東京学芸大学">東京学芸大学</button>
+        <button class="filter-btn org-filter-btn" data-org="東京書籍">東京書籍</button>
+        <button class="filter-btn org-filter-btn" data-org="明治図書">明治図書</button>
+        <button class="filter-btn org-filter-btn" data-org="光村図書">光村図書</button>
+        <button class="filter-btn org-filter-btn" data-org="東洋館出版社">東洋館出版社</button>
+      </div>
     </div>
 
     <section class="list" id="articleGrid"></section>
+
+    <!-- 10件超過時の自動ページネーション -->
+    <nav id="paginationWrap" class="pagination-wrap" aria-label="ページ送り" style="display:none;">
+      <div id="pagination" class="pagination"></div>
+      <div id="pageInfo" class="page-info"></div>
+    </nav>
   </main>
 
   <!-- 詳細モーダル -->
@@ -648,7 +921,7 @@
     <div class="modal">
       <div class="modal-toolbar">
         <div class="tool-group">
-          <span style="font-size:12px;color:#64748b;">文字サイズ:</span>
+          <span style="font-size:12px;color:#047857;font-weight:700;">文字サイズ:</span>
           <button class="tool-btn" data-size="font-sm">小</button>
           <button class="tool-btn active" data-size="font-md">中</button>
           <button class="tool-btn" data-size="font-lg">大</button>
@@ -664,25 +937,27 @@
   </div>
 
   <script>
-    const FALLBACK_ARTICLES = [{"id": "edu-sample-001", "date": "2026-12-13", "title": "【サンプル】次期学習指導要領の論点と筑波大・東京学芸大の探究授業モデル・教科書活用", "category": "大学研究・実践論文", "source_orgs": ["文部科学省", "筑波大学", "東京学芸大学", "東京書籍"], "lead": "文部科学省の教育課程審議資料に加え、筑波大学と東京学芸大学から小学校の探究学習・教科横断単元に関する最新研究成果が公表され、東京書籍のデジタル教科書実践とあわせて注目されています。", "highlights": ["筑波大学の研究チームが小学校高学年の「問いづくり」を構造化する授業モデルの効果を実証", "東京学芸大学が附属小学校との共同研究で、教科横断的なカリキュラムと評価ルーブリックを提案", "文科省の次期改訂論点・東京書籍のハイブリッド教科書活用と連動する実践知が集積"], "body": "### 本日のトピック概要\n本日は、[文部科学省 初等中等教育ページ](https://www.mext.go.jp/a_menu/shotou/index.htm)の教育課程に関する最新資料に加え、[筑波大学 教育学系・初等教育研究](https://cir.nii.ac.jp/)および[東京学芸大学 教育実践研究](https://cir.nii.ac.jp/)から小学校の探究的な学びに関する研究成果が公表されました。あわせて[東京書籍 小学校教科書・教材サイト](https://www.tokyo-shoseki.co.jp/education/es/)でもICTと紙の教科書を組み合わせた実践レポートが公開され、行政・大学研究・教材開発の3方向から「深い学び」の具体像が示されています。\n\n### 主な発出内容・研究成果の詳細\nまず文部科学省の審議資料では、現行学習指導要領の成果として調べ学習やICT活用の定着を挙げつつ、複数の資料を関連づけて根拠とともに記述する力に課題があることが指摘されました。\n\nこの課題に対して具体的な授業モデルを示したのが[筑波大学の初等教育研究論文](https://cir.nii.ac.jp/)です。小学校高学年を対象とした実践検証では、単元導入時に児童の素朴な疑問を付箋で分類・焦点化する「問いのアップデート」プロセスを組み込むことで、学習意欲だけでなく自分の考えを客観視するメタ認知能力が有意に向上することが報告されました。\n\nまた、[東京学芸大学の附属学校共同研究](https://cir.nii.ac.jp/)では、社会科や総合的な学習の時間をつなぐ教科横断単元において、専門用語を平易な表現に言い換えた「子どもの言葉のルーブリック」を単元開始時に共有する手法が提案されています。さらに[東京書籍の小学校向け活用事例](https://www.tokyo-shoseki.co.jp/education/es/)では、紙の教科書で全体像を捉えつつデジタル教科書の拡大・資料比較機能を使うことで、児童が根拠を見つけやすくなる実践が紹介されました。\n\n### 小学校・教育現場への影響とポイント\n行政の方針だけでは抽象的に感じられがちな「探究の深化」も、大学の実証研究と教科書会社の教材モデルをあわせて見ることで、日々の授業設計に落とし込みやすくなります。特に「単元の途中で問いを見直す5分間」や「子どもの言葉で書かれた評価基準の共有」は、特別な設備を増やさなくても明日の授業から取り入れられる実践的な手立てです。\n\n### 今後チェックすべき動き・スケジュール\n年度末に向けて文部科学省の各教科ワーキンググループの議論が進むとともに、筑波大学や東京学芸大学の附属小学校による公開研究会・研究紀要の公開シーズンを迎えます。あわせて教科書各社の新年度指導書アップデートも順次発表される見込みです。\n\n### まとめ\n国の教育政策、大学の実証研究、教科書会社の教材知を横断的に追うことで、初等教育の現在地が立体的に見えてきます。根拠をもって考えを表現する力を育むため、問いづくりと振り返りの設計を単元計画の軸に据えることが重要です。", "char_count": 1460, "sources": [{"org": "文部科学省", "title": "初等中等教育分科会 教育課程に関する審議資料（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-13"}, {"org": "筑波大学", "title": "小学校探究学習における問いづくりとメタ認知の育成に関する実践研究（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-13"}, {"org": "東京学芸大学", "title": "子どもの言葉による評価ルーブリックを用いた教科横断単元の開発（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-13"}, {"org": "東京書籍", "title": "小学校デジタル教科書・ハイブリッド活用事例レポート（サンプル）", "url": "https://www.tokyo-shoseki.co.jp/education/es/", "published": "2026-12-13"}]}, {"id": "edu-sample-002", "date": "2026-12-12", "title": "【サンプル】東京大の生成AI・ICT協働学習研究と文科省GIGA第2期ガイドライン", "category": "ICT・GIGAスクール", "source_orgs": ["文部科学省", "東京大学", "東京書籍"], "lead": "文部科学省のGIGAスクール第2期（NEXT GIGA）指針にあわせ、東京大学から1人1台端末と生成AIを活用した小学校の協働学習・批判的思考力育成に関する最新研究が発表されました。", "highlights": ["東京大学の研究グループが「画面共有＋3分間の口頭ペア対話」で理解定着率が向上する知見を発表", "文科省が端末更新に伴うネットワーク帯域点検と生成AIの安全な活用ガイドラインを周知", "東京書籍のクラウド教材アップデートと連動し、個別最適な学びの環境整備が加速"], "body": "### 本日のトピック概要\n本日は、[文部科学省 GIGAスクール構想・ICT活用ページ](https://www.mext.go.jp/a_menu/other/index_00001.htm)の端末更新に関する留意事項に加え、[東京大学 教育学研究科・学習科学研究](https://cir.nii.ac.jp/)から小学校のICT協働学習および生成AIリテラシーに関する研究成果が公開されました。[東京書籍のクラウド教材情報](https://www.tokyo-shoseki.co.jp/education/es/)とあわせ、NEXT GIGA時代の授業設計が焦点となっています。\n\n### 主な発出内容・研究成果の詳細\n文部科学省の資料では、端末更新期における校内ネットワークの通信速度測定と予備機運用の徹底が求められたほか、小学校段階での生成AI活用については「AIの仕組みや誤情報（ハルシネーション）の限界を知る情報モラル教育」から段階的に進める方針が示されています。\n\nこれに関連し、[東京大学の初等教育・ICT研究](https://cir.nii.ac.jp/)では、1人1台端末で全員の意見を画面共有する授業において「意見が並ぶだけで対話が深まらない」課題を分析しました。その結果、全員の意見を一斉に見せるのではなく、視点の異なる2〜3件を教員が取り上げて比較し、直後に3分間の口頭ペア対話を挟むハイブリッド設計が、児童の概念理解を最も高めることが明らかになりました。また、高学年の調べ学習で「生成AIの回答を教科書や図書資料で裏付け検証する」活動が批判的思考力の育成に有効であることも報告されています。\n\n一方、[東京書籍の小学校向けICT教材](https://www.tokyo-shoseki.co.jp/education/es/)でも、クラウド上で児童のつまずきに応じたヒントを提示し、協働シートで考えを比較できる最新機能が案内されました。\n\n### 小学校・教育現場への影響とポイント\nICT活用の成否はツールの多さではなく、「デジタル上の共有」と「対面の対話」をどう組み合わせるかにかかっています。東京大学の研究が示す通り、画面共有のあとに短い口頭対話を意図的に挟むだけで、端末を操作するだけの授業から思考が深まる授業へと転換できます。また、生成AIについては校務での教材作成支援から安全に試みることが現実的です。\n\n### 今後チェックすべき動き・スケジュール\n今後、各自治体で端末更新の機種選定やネットワーク診断が進むとともに、大学研究機関や教科書会社によるオンライン実践セミナーも増える時期に入ります。校内の情報教育担当を中心に、自校の端末環境に合った活用ルールを整備しておくことが推奨されます。\n\n### まとめ\nGIGAスクール第2期は、ハードウェアの更新だけでなく「対話の質を高める授業デザイン」へ進化する段階です。文科省の安全指針と大学の実証知見を掛け合わせ、子どもたちの主体的な学びを支える環境づくりが求められます。", "char_count": 1445, "sources": [{"org": "文部科学省", "title": "GIGAスクール構想の実現・初等中等教育におけるICT活用（サンプル）", "url": "https://www.mext.go.jp/a_menu/other/index_00001.htm", "published": "2026-12-12"}, {"org": "東京大学", "title": "小学校1人1台端末環境におけるハイブリッド協働対話と生成AI検証学習の効果（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-12"}, {"org": "東京書籍", "title": "小学校向けクラウド教材・デジタル教科書最新情報（サンプル）", "url": "https://www.tokyo-shoseki.co.jp/education/es/", "published": "2026-12-12"}]}, {"id": "edu-sample-003", "date": "2026-12-11", "title": "【サンプル】千葉大の地域連携・学級心理的安全性研究と不登校支援・明治図書の実践書", "category": "児童指導・学級経営", "source_orgs": ["文部科学省", "千葉大学", "明治図書"], "lead": "千葉大学から小学校の学級における心理的安全性および地域連携型プロジェクト学習の研究成果が公表され、文科省の不登校支援通知・明治図書の学級経営特集とあわせて注目されています。", "highlights": ["千葉大学の研究で「間違いを歓迎する学級風土」が児童の粘り強い思考と援助要請を高めることを実証", "地域の自然・社会団体と双方向に連携する小学校プロジェクト学習の市民的効力感向上を報告", "文科省の校内教育支援センター通知・明治図書のチーム学校実践書と連動する知見を整理"], "body": "### 本日のトピック概要\n本日は、[千葉大学 教育学部・初等教育研究](https://cir.nii.ac.jp/)から学級の心理的安全性と地域連携学習に関する研究成果が公開されたほか、[文部科学省 生徒指導・不登校支援ページ](https://www.mext.go.jp/a_menu/shotou/seitoshidou/index.htm)の最新通知および[明治図書オンライン](https://www.meijitosho.co.jp/)の学級経営特集が公開されました。子どもが安心して学べる教室づくりと、学校内外の連携体制が共通のテーマとなっています。\n\n### 主な発出内容・研究成果の詳細\n[千葉大学の研究論文](https://cir.nii.ac.jp/)では、複数の小学校学級を対象とした縦断調査から、授業中に誤答を恐れず発言できる「心理的安全性」が高い学級ほど、分からないときに教員や友人に質問する援助要請行動が活発になり、難題に対する粘り強さも高まることが示されました。特に、教員が誤答を「みんなが気をつけるポイントが見つかったね」と価値づける日々の応答が学級文化を左右することが報告されています。あわせて、地域の森林保全団体や専門家と双方向に連携する環境教育プロジェクトが、児童の市民的効力感を大きく高めることも検証されました。\n\nまた、[文部科学省の不登校支援通知](https://www.mext.go.jp/a_menu/shotou/seitoshidou/index.htm)では、校内に安心できる居場所を設ける「校内教育支援センター」の運用ノウハウや、1人1台端末による朝の心の健康観察、SC・SSWとの早期連携フローが整理されています。さらに[明治図書の学級経営・働き方改革特集](https://www.meijitosho.co.jp/)では、学年チームでの業務分担や欠席連絡のデジタル化によって、教員が子ども一人ひとりと向き合う時間を生み出す具体例が紹介されました。\n\n### 小学校・教育現場への影響とポイント\n学級担任制の小学校では、児童支援や保護者対応の負担が担任個人に集中しがちです。千葉大学の研究が示す「間違いを歓迎する日々の応答」を教室の土台にしつつ、気になるサインは学年・管理職・専門スタッフへ早期に共有する「チーム学校」の仕組みを日常化することが、子どもと教員双方の安心感につながります。\n\n### 今後チェックすべき動き・スケジュール\n次年度に向けた予算・人事配置の検討時期にあたり、支援員の配置要望や地域連携カリキュラムの年間計画づくりを進める好機です。大学の研究紀要や教育書の先行事例を参考に、自校の実態に合った支援体制を具体化しておくことが有効です。\n\n### まとめ\n安心して間違えられる教室と、地域や専門人材に開かれた学校体制は、子どもの学びと心の成長を支える両輪です。大学の実証研究・行政の支援策・教育書の現場知を結びつけ、誰一人取り残さない学級経営を目指していくことが求められます。", "char_count": 1458, "sources": [{"org": "千葉大学", "title": "小学校学級の心理的安全性および地域連携プロジェクト学習が児童の主体性に与える影響（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-11"}, {"org": "文部科学省", "title": "児童生徒の問題行動・不登校等に関する支援施策（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/seitoshidou/index.htm", "published": "2026-12-11"}, {"org": "明治図書", "title": "学級経営・心理的安全性とチーム学校の実践特集（サンプル）", "url": "https://www.meijitosho.co.jp/", "published": "2026-12-11"}]}];
+    const FALLBACK_ARTICLES = [{"id": "edu-sample-001", "date": "2026-12-13", "title": "【サンプル】次期学習指導要領の論点と筑波大・東京学芸大の探究授業モデル・教科書活用", "category": "大学研究・実践論文", "source_orgs": ["文部科学省", "筑波大学", "東京学芸大学", "東京書籍"], "lead": "文部科学省の教育課程審議資料に加え、筑波大学と東京学芸大学から小学校の探究学習・社会科の問いづくりに関する最新研究成果が公表され、東京書籍のデジタル教科書実践とあわせて注目されています。", "highlights": ["筑波大学の研究チームが小学校高学年の「問いづくり」を構造化する授業モデルの効果を実証", "東京学芸大学が附属小学校との共同研究で、社会科と総合をつなぐ評価ルーブリックを提案", "文科省の次期改訂論点・東京書籍のハイブリッド教科書活用と連動する実践知が集積"], "social_studies_spotlight": {"topic_title": "小学校6年社会科「歴史学習」における多角的資料比較と問いの深化", "trend_summary": "文部科学省の審議資料および東京書籍のデジタル教科書実践では、歴史的事象を暗記するのではなく、複数の史料や地域資料を比較して根拠をもとに説明する授業構成が重視されています。", "research_finding": "筑波大学・東京学芸大学の共同実践研究により、単元導入時に児童が立てた疑問を中盤で振り返る「問いのアップデート」と「子どもの言葉のルーブリック」を併用すると、社会的事象を多面的に捉える記述量が大幅に増加することが実証されました。", "classroom_tip": "歴史単元の中盤で「最初に不思議だったことと、史料を見て変わった考え」を3分間ペアで共有する活動を入れると、まとめの論述が深まります。", "sources": [{"org": "筑波大学", "title": "小学校社会科における問いづくりとメタ認知の育成に関する実践研究（サンプル）", "url": "https://cir.nii.ac.jp/"}, {"org": "東京書籍", "title": "小学校社会科デジタル教科書・史料比較活用事例（サンプル）", "url": "https://www.tokyo-shoseki.co.jp/education/es/"}]}, "body": "### 本日のトピック概要\n本日は、[文部科学省 初等中等教育ページ](https://www.mext.go.jp/a_menu/shotou/index.htm)の教育課程に関する最新資料に加え、[筑波大学 教育学系・初等教育研究](https://cir.nii.ac.jp/)および[東京学芸大学 教育実践研究](https://cir.nii.ac.jp/)から小学校の探究的な学びに関する研究成果が公表されました。あわせて[東京書籍 小学校教科書・教材サイト](https://www.tokyo-shoseki.co.jp/education/es/)でもICTと紙の教科書を組み合わせた実践レポートが公開されています。\n\n### 主な発出内容・研究成果の詳細\nまず文部科学省の審議資料では、現行学習指導要領の成果として調べ学習やICT活用の定着を挙げつつ、複数の資料を関連づけて根拠とともに記述する力に課題があることが指摘されました。\n\nこの課題に対して具体的な授業モデルを示したのが[筑波大学の初等教育研究論文](https://cir.nii.ac.jp/)です。小学校高学年を対象とした実践検証では、単元導入時に児童の素朴な疑問を付箋で分類・焦点化する「問いのアップデート」プロセスを組み込むことで、学習意欲だけでなく自分の考えを客観視するメタ認知能力が有意に向上することが報告されました。また、[東京学芸大学の附属学校共同研究](https://cir.nii.ac.jp/)では、専門用語を平易な表現に言い換えた「子どもの言葉のルーブリック」を単元開始時に共有する手法が提案されています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科関連の注目点として、[筑波大学・東京学芸大学の社会科実践研究](https://cir.nii.ac.jp/)および[東京書籍の小学校社会科デジタル教科書事例](https://www.tokyo-shoseki.co.jp/education/es/)では、「歴史的事象や現代の社会問題を複数の立場から捉える力」の育成が取り上げられています。紙の教科書で時代や地域の全体像を俯瞰しつつ、デジタル教材で絵巻物や統計グラフを拡大比較することで、児童が根拠を示しながら自分の意見を形成しやすくなることが実証されました。\n\n### 小学校・教育現場への影響とポイント\n行政の方針だけでは抽象的に感じられがちな「探究の深化」も、大学の実証研究と教科書会社の教材モデルをあわせて見ることで、日々の授業設計に落とし込みやすくなります。「単元の途中で問いを見直す5分間」や「子どもの言葉で書かれた評価基準の共有」は、明日の授業からすぐに取り入れられる実践的な手立てです。\n\n### まとめ\n国の教育政策、大学の実証研究、教科書会社の教材知を横断的に追うことで、初等教育の現在地が立体的に見えてきます。社会科をはじめ各教科で、問いづくりと振り返りの設計を単元計画の軸に据えることが重要です。", "char_count": 1465, "sources": [{"org": "文部科学省", "title": "初等中等教育分科会 教育課程に関する審議資料（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-13"}, {"org": "筑波大学", "title": "小学校社会科における問いづくりとメタ認知の育成に関する実践研究（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-13"}, {"org": "東京学芸大学", "title": "子どもの言葉による評価ルーブリックを用いた教科横断単元の開発（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-13"}, {"org": "東京書籍", "title": "小学校社会科デジタル教科書・ハイブリッド活用事例レポート（サンプル）", "url": "https://www.tokyo-shoseki.co.jp/education/es/", "published": "2026-12-13"}]}, {"id": "edu-sample-002", "date": "2026-12-12", "title": "【サンプル】東京大の生成AI・ICT協働学習研究と文科省GIGA第2期ガイドライン", "category": "ICT・GIGAスクール", "source_orgs": ["文部科学省", "東京大学", "東京書籍"], "lead": "文部科学省のGIGAスクール第2期（NEXT GIGA）指針にあわせ、東京大学から1人1台端末と生成AIを活用した小学校の協働学習・社会科の資料検証学習に関する最新研究が発表されました。", "highlights": ["東京大学の研究グループが「画面共有＋3分間の口頭ペア対話」で理解定着率が向上する知見を発表", "文科省が端末更新に伴うネットワーク帯域点検と生成AIの安全な活用ガイドラインを周知", "社会科の調べ学習で生成AIの回答を公的統計や教科書で裏付け検証する授業モデルが注目"], "social_studies_spotlight": {"topic_title": "社会科の調べ学習における「生成AI回答の裏付け検証」と批判的思考力", "trend_summary": "GIGAスクール第2期において、社会科の産業・地域調査でデジタル地図や統計データと生成AIを組み合わせた探究活動が試行されています。", "research_finding": "東京大学の研究では、小学校高学年の社会科調べ学習で「AIが示した地域課題の要約を、統計資料や教科書でファクトチェックする」プロセスを導入した結果、一次資料を参照する習慣と根拠ある主張力が有意に向上しました。", "classroom_tip": "調べ学習のワークシートに「AIやネットで見つけた情報」と「教科書・公的資料で確認した事実」を並べて書く2列構成を用意すると効果的です。", "sources": [{"org": "東京大学", "title": "小学校社会科の調べ学習における生成AIファクトチェック活動の効果（サンプル）", "url": "https://cir.nii.ac.jp/"}]}, "body": "### 本日のトピック概要\n本日は、[文部科学省 GIGAスクール構想・ICT活用ページ](https://www.mext.go.jp/a_menu/other/index_00001.htm)の端末更新に関する留意事項に加え、[東京大学 教育学研究科・学習科学研究](https://cir.nii.ac.jp/)から小学校のICT協働学習および生成AIリテラシーに関する研究成果が公開されました。\n\n### 主な発出内容・研究成果の詳細\n文部科学省の資料では、端末更新期における校内ネットワークの通信速度測定と予備機運用の徹底が求められたほか、小学校段階での生成AI活用については情報モラル教育から段階的に進める方針が示されています。\n\n[東京大学の初等教育・ICT研究](https://cir.nii.ac.jp/)では、1人1台端末で全員の意見を画面共有する授業において、視点の異なる2〜3件を教員が取り上げて比較し、直後に3分間の口頭ペア対話を挟むハイブリッド設計が児童の概念理解を最も高めることが明らかになりました。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n社会科分野では、[東京大学の検証研究](https://cir.nii.ac.jp/)が提案する「生成AIの回答を教科書や公的統計で裏付け検証する活動」が注目されています。産業や地域の課題について、ネットやAIの情報を鵜呑みにせず、統計グラフや[東京書籍のデジタル資料集](https://www.tokyo-shoseki.co.jp/education/es/)と照合することで、社会科が目指す批判的思考力と情報活用能力を同時に育むことができます。\n\n### 小学校・教育現場への影響とポイント\nICT活用の成否はツールの多さではなく、「デジタル上の共有」と「対面の対話」の組み合わせにかかっています。画面共有のあとに短い口頭対話を挟むだけで、思考が深まる授業へと転換できます。\n\n### まとめ\nGIGAスクール第2期は、インフラ更新と「対話の質を高める授業デザイン」を両立させる段階です。安全指針と大学の実証知見を掛け合わせ、子どもたちの主体的な学びを支える環境づくりが求められます。", "char_count": 1410, "sources": [{"org": "文部科学省", "title": "GIGAスクール構想の実現・初等中等教育におけるICT活用（サンプル）", "url": "https://www.mext.go.jp/a_menu/other/index_00001.htm", "published": "2026-12-12"}, {"org": "東京大学", "title": "小学校1人1台端末環境におけるハイブリッド協働対話と生成AI検証学習の効果（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-12"}, {"org": "東京書籍", "title": "小学校向けクラウド教材・デジタル教科書最新情報（サンプル）", "url": "https://www.tokyo-shoseki.co.jp/education/es/", "published": "2026-12-12"}]}, {"id": "edu-sample-003", "date": "2026-12-11", "title": "【サンプル】千葉大の地域連携・学級心理的安全性研究と不登校支援・明治図書の実践書", "category": "児童指導・学級経営", "source_orgs": ["文部科学省", "千葉大学", "明治図書"], "lead": "千葉大学から小学校の学級における心理的安全性および社会科・地域連携型プロジェクト学習の研究成果が公表され、文科省の不登校支援通知・明治図書の学級経営特集とあわせて注目されています。", "highlights": ["千葉大学の研究で「間違いを歓迎する学級風土」が児童の粘り強い思考と援助要請を高めることを実証", "地域の森林保全団体や専門家と連携する社会科・環境学習が市民的効力感を高めることを報告", "文科省の校内教育支援センター通知・明治図書のチーム学校実践書と連動する知見を整理"], "social_studies_spotlight": {"topic_title": "地域団体・専門家と連携する小学校社会科の「社会参画・環境学習」", "trend_summary": "小学校5年「わたしたちの生活と森林」や地域学習において、地域の保全団体や行政実務家とオンライン・対面で連携する実践が広がっています。", "research_finding": "千葉大学の事前・事後意識調査の分析により、外部講師の一方的な講話ではなく、児童が事前に立てた疑問を専門家へ直接質問し提案をまとめる双方向型プロジェクトが、「自分も地域社会を良くできる」という市民的効力感を顕著に高めることが示されました。", "classroom_tip": "地域ゲストを迎える前に「インタビューしたいこと」をグループで3つに絞り、学習後に感謝と提案をまとめたミニ新聞を届ける循環をつくると学びが自分事になります。", "sources": [{"org": "千葉大学", "title": "地域団体と連携した小学校社会科・環境教育プロジェクトが市民的意識に与える影響（サンプル）", "url": "https://cir.nii.ac.jp/"}]}, "body": "### 本日のトピック概要\n本日は、[千葉大学 教育学部・初等教育研究](https://cir.nii.ac.jp/)から学級の心理的安全性と地域連携学習に関する研究成果が公開されたほか、[文部科学省 生徒指導・不登校支援ページ](https://www.mext.go.jp/a_menu/shotou/seitoshidou/index.htm)の最新通知および[明治図書オンライン](https://www.meijitosho.co.jp/)の学級経営特集が公開されました。\n\n### 主な発出内容・研究成果の詳細\n[千葉大学の研究論文](https://cir.nii.ac.jp/)では、複数の小学校学級を対象とした縦断調査から、授業中に誤答を恐れず発言できる「心理的安全性」が高い学級ほど、分からないときに教員や友人に質問する援助要請行動が活発になり、難題に対する粘り強さも高まることが示されました。\n\nまた、[文部科学省の不登校支援通知](https://www.mext.go.jp/a_menu/shotou/seitoshidou/index.htm)では、校内教育支援センターの運用ノウハウやSC・SSWとの早期連携フローが整理されています。さらに[明治図書の学級経営特集](https://www.meijitosho.co.jp/)では、学年チームでの業務分担や欠席連絡のデジタル化によって教員が子どもと向き合う時間を生み出す具体例が紹介されました。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n社会科の観点からは、[千葉大学の地域連携プロジェクト研究](https://cir.nii.ac.jp/)が重要な示唆を与えています。地域の森林保全団体や林業関係者と協働した小学校の学習では、単なる知識の習得にとどまらず、事前・事後の意識調査で「地域の課題を他者に伝えたい」「自分たちにもできることがある」という社会参画意識が大きく伸びたことが報告されました。\n\n### 小学校・教育現場への影響とポイント\n千葉大学の研究が示す「間違いを歓迎する日々の応答」を教室の土台にしつつ、気になるサインは学年・管理職・専門スタッフへ早期に共有する「チーム学校」の仕組みを日常化することが、子どもと教員双方の安心感につながります。\n\n### まとめ\n安心して間違えられる教室と、地域や専門人材に開かれた学校体制は、子どもの学びと心の成長を支える両輪です。大学の実証研究・行政の支援策・教育書の現場知を結びつけ、誰一人取り残さない学級経営を目指していくことが求められます。", "char_count": 1430, "sources": [{"org": "千葉大学", "title": "小学校学級の心理的安全性および地域連携プロジェクト学習が児童の主体性に与える影響（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-11"}, {"org": "文部科学省", "title": "児童生徒の問題行動・不登校等に関する支援施策（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/seitoshidou/index.htm", "published": "2026-12-11"}, {"org": "明治図書", "title": "学級経営・心理的安全性とチーム学校の実践特集（サンプル）", "url": "https://www.meijitosho.co.jp/", "published": "2026-12-11"}]}, {"id": "edu-sample-004", "date": "2026-12-10", "title": "【サンプル】小学校社会科の主権者教育と国の問題に関する児童の意識変容研究", "category": "社会科・公民・地域", "source_orgs": ["筑波大学", "文部科学省"], "lead": "小学校6年生の政治・公民単元において、児童が「国の問題」を自分事として捉え直す授業実践と、事前・事後アンケートによる意識変容の分析結果が報告されました。", "highlights": ["6年社会科「国の政治のしくみ」と児童の社会参画意識", "筑波大学の調査研究では、身近な地域課題と国の政策を結びつけて議論した学級で、政治への関心と効力感のスコア…", "「もし自分が市長・大臣ならどの予算を優先するか」を3択で議論させると、合意形成の難しさと大切さを体感でき…"], "social_studies_spotlight": {"topic_title": "6年社会科「国の政治のしくみ」と児童の社会参画意識", "trend_summary": "模擬選挙や政策提案を取り入れた主権者教育の実践が全国の小学校で広がっています。", "research_finding": "筑波大学の調査研究では、身近な地域課題と国の政策を結びつけて議論した学級で、政治への関心と効力感のスコアが有意に上昇しました。", "classroom_tip": "「もし自分が市長・大臣ならどの予算を優先するか」を3択で議論させると、合意形成の難しさと大切さを体感できます。", "sources": [{"org": "筑波大学", "title": "6年社会科「国の政治のしくみ」と児童の社会参画意識（サンプル参照元）", "url": "https://cir.nii.ac.jp/"}]}, "body": "### 本日のトピック概要\n小学校6年生の政治・公民単元において、児童が「国の問題」を自分事として捉え直す授業実践と、事前・事後アンケートによる意識変容の分析結果が報告されました。\n\n### 主な発出内容・研究成果の詳細\n[文部科学省 初等中等教育情報](https://www.mext.go.jp/a_menu/shotou/index.htm)および[CiNii Research 教育実践研究](https://cir.nii.ac.jp/)で公開された最新資料では、小学校現場における指導の質向上と児童の主体的な学びを支える具体的な手立てが整理されています。特に、単元を通した見通しづくりと根拠に基づいた表現活動の充実が共通の柱となっています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科トピックは「**6年社会科「国の政治のしくみ」と児童の社会参画意識**」です。模擬選挙や政策提案を取り入れた主権者教育の実践が全国の小学校で広がっています。 筑波大学の調査研究では、身近な地域課題と国の政策を結びつけて議論した学級で、政治への関心と効力感のスコアが有意に上昇しました。 授業づくりのヒントとして、「もし自分が市長・大臣ならどの予算を優先するか」を3択で議論させると、合意形成の難しさと大切さを体感できます。\n\n### 小学校・教育現場への影響とポイント\n日々の授業準備の中で大きな負担をかけずに取り入れられる工夫を積み重ねることが、子どもたちの確かな資質・能力の育成につながります。学年会や校内研究でも、今回の知見を共有し自校の単元計画に活かすことが推奨されます。\n\n### まとめ\n行政の動向、大学の研究成果、教育出版社の実践知を継続的に参照することで、日々の授業と学級経営の引き出しを着実に広げることができます。", "char_count": 749, "sources": [{"org": "筑波大学", "title": "筑波大学 関連資料・研究成果（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-10"}, {"org": "文部科学省", "title": "文部科学省 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-10"}]}, {"id": "edu-sample-005", "date": "2026-12-09", "title": "【サンプル】光村図書・東京書籍に見る国語と社会科をつなぐ説明文・資料読み取り指導", "category": "教科書・教材・教育書", "source_orgs": ["光村図書", "東京書籍"], "lead": "説明的文章の要旨を捉える国語科の指導と、社会科のグラフ・統計資料の読み取りを連動させる教科横断的な実践事例が教科書各社から紹介されました。", "highlights": ["社会科のグラフ・統計資料と国語科「説明文」の横断指導", "文章構造の読み取り方と統計グラフの読み取り手順を共通のフレームで指導することで、記述問題の正答率が向上す…", "グラフを読む際は「①タイトルと単位 ②一番大きい・小さい値 ③変化の理由の予想」の3ステップを教室掲示し…"], "social_studies_spotlight": {"topic_title": "社会科のグラフ・統計資料と国語科「説明文」の横断指導", "trend_summary": "全国学力・学習状況調査の課題を踏まえ、複数の資料から根拠を抜き出す指導が注目されています。", "research_finding": "文章構造の読み取り方と統計グラフの読み取り手順を共通のフレームで指導することで、記述問題の正答率が向上する実践報告が出ています。", "classroom_tip": "グラフを読む際は「①タイトルと単位 ②一番大きい・小さい値 ③変化の理由の予想」の3ステップを教室掲示しておくと定着します。", "sources": [{"org": "光村図書", "title": "社会科のグラフ・統計資料と国語科「説明文」の横断指導（サンプル参照元）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm"}]}, "body": "### 本日のトピック概要\n説明的文章の要旨を捉える国語科の指導と、社会科のグラフ・統計資料の読み取りを連動させる教科横断的な実践事例が教科書各社から紹介されました。\n\n### 主な発出内容・研究成果の詳細\n[文部科学省 初等中等教育情報](https://www.mext.go.jp/a_menu/shotou/index.htm)および[CiNii Research 教育実践研究](https://cir.nii.ac.jp/)で公開された最新資料では、小学校現場における指導の質向上と児童の主体的な学びを支える具体的な手立てが整理されています。特に、単元を通した見通しづくりと根拠に基づいた表現活動の充実が共通の柱となっています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科トピックは「**社会科のグラフ・統計資料と国語科「説明文」の横断指導**」です。全国学力・学習状況調査の課題を踏まえ、複数の資料から根拠を抜き出す指導が注目されています。 文章構造の読み取り方と統計グラフの読み取り手順を共通のフレームで指導することで、記述問題の正答率が向上する実践報告が出ています。 授業づくりのヒントとして、グラフを読む際は「①タイトルと単位 ②一番大きい・小さい値 ③変化の理由の予想」の3ステップを教室掲示しておくと定着します。\n\n### 小学校・教育現場への影響とポイント\n日々の授業準備の中で大きな負担をかけずに取り入れられる工夫を積み重ねることが、子どもたちの確かな資質・能力の育成につながります。学年会や校内研究でも、今回の知見を共有し自校の単元計画に活かすことが推奨されます。\n\n### まとめ\n行政の動向、大学の研究成果、教育出版社の実践知を継続的に参照することで、日々の授業と学級経営の引き出しを着実に広げることができます。", "char_count": 757, "sources": [{"org": "光村図書", "title": "光村図書 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-09"}, {"org": "東京書籍", "title": "東京書籍 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-09"}]}, {"id": "edu-sample-006", "date": "2026-12-08", "title": "【サンプル】東京学芸大の防災教育・地域ハザードマップ活用と小学校社会科の単元開発", "category": "社会科・公民・地域", "source_orgs": ["東京学芸大学", "文部科学省"], "lead": "自然災害からくらしを守る小学校4年社会科の学習において、デジタルハザードマップと地域フィールドワークを組み合わせた防災単元の開発研究が公表されました。", "highlights": ["4年社会科「自然災害からくらしを守る」とデジタル地図活用", "東京学芸大学の研究では、自分の通学路の標高や避難場所をGIS地図で確認し家族へ発表する活動が、防災行動の…", "授業の最後に「家の人と避難場所を1つ確認する」ミニ宿題を出すと、学校と家庭の防災意識が自然につながります…"], "social_studies_spotlight": {"topic_title": "4年社会科「自然災害からくらしを守る」とデジタル地図活用", "trend_summary": "気象災害の激甚化を受け、地域のハザードマップを活用した実践的な防災学習の充実が文科省から呼びかけられています。", "research_finding": "東京学芸大学の研究では、自分の通学路の標高や避難場所をGIS地図で確認し家族へ発表する活動が、防災行動の具体化に高い効果を示しました。", "classroom_tip": "授業の最後に「家の人と避難場所を1つ確認する」ミニ宿題を出すと、学校と家庭の防災意識が自然につながります。", "sources": [{"org": "東京学芸大学", "title": "4年社会科「自然災害からくらしを守る」とデジタル地図活用（サンプル参照元）", "url": "https://cir.nii.ac.jp/"}]}, "body": "### 本日のトピック概要\n自然災害からくらしを守る小学校4年社会科の学習において、デジタルハザードマップと地域フィールドワークを組み合わせた防災単元の開発研究が公表されました。\n\n### 主な発出内容・研究成果の詳細\n[文部科学省 初等中等教育情報](https://www.mext.go.jp/a_menu/shotou/index.htm)および[CiNii Research 教育実践研究](https://cir.nii.ac.jp/)で公開された最新資料では、小学校現場における指導の質向上と児童の主体的な学びを支える具体的な手立てが整理されています。特に、単元を通した見通しづくりと根拠に基づいた表現活動の充実が共通の柱となっています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科トピックは「**4年社会科「自然災害からくらしを守る」とデジタル地図活用**」です。気象災害の激甚化を受け、地域のハザードマップを活用した実践的な防災学習の充実が文科省から呼びかけられています。 東京学芸大学の研究では、自分の通学路の標高や避難場所をGIS地図で確認し家族へ発表する活動が、防災行動の具体化に高い効果を示しました。 授業づくりのヒントとして、授業の最後に「家の人と避難場所を1つ確認する」ミニ宿題を出すと、学校と家庭の防災意識が自然につながります。\n\n### 小学校・教育現場への影響とポイント\n日々の授業準備の中で大きな負担をかけずに取り入れられる工夫を積み重ねることが、子どもたちの確かな資質・能力の育成につながります。学年会や校内研究でも、今回の知見を共有し自校の単元計画に活かすことが推奨されます。\n\n### まとめ\n行政の動向、大学の研究成果、教育出版社の実践知を継続的に参照することで、日々の授業と学級経営の引き出しを着実に広げることができます。", "char_count": 769, "sources": [{"org": "東京学芸大学", "title": "東京学芸大学 関連資料・研究成果（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-08"}, {"org": "文部科学省", "title": "文部科学省 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-08"}]}, {"id": "edu-sample-007", "date": "2026-12-07", "title": "【サンプル】明治図書・東洋館出版社の新刊に見る小学校の「板書計画と発問づくり」", "category": "教科書・教材・教育書", "source_orgs": ["明治図書", "東洋館出版社"], "lead": "若手から中堅教員に向けて、1時間の授業の流れが一目でわかる板書構造と、子どもの思考を揺さぶる中核発問の設計法をまとめた実践書が相次いで刊行されました。", "highlights": ["社会科の「思考が見える板書」とゆさぶり発問の設計", "東洋館出版社・明治図書の実践研究では、社会科の板書を「事実（資料）」「予想・疑問」「わかったこと（まとめ…", "板書の右端に「今日のキーワード」を3つだけ残しておくと、振り返り記述が苦手な児童も自分の言葉でまとめやす…"], "social_studies_spotlight": {"topic_title": "社会科の「思考が見える板書」とゆさぶり発問の設計", "trend_summary": "デジタル黒板の普及が進むなかでも、1時間の思考の軌跡を残す構造的板書の価値が再評価されています。", "research_finding": "東洋館出版社・明治図書の実践研究では、社会科の板書を「事実（資料）」「予想・疑問」「わかったこと（まとめ）」の3領域に分けることでノートの質が高まると報告されています。", "classroom_tip": "板書の右端に「今日のキーワード」を3つだけ残しておくと、振り返り記述が苦手な児童も自分の言葉でまとめやすくなります。", "sources": [{"org": "明治図書", "title": "社会科の「思考が見える板書」とゆさぶり発問の設計（サンプル参照元）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm"}]}, "body": "### 本日のトピック概要\n若手から中堅教員に向けて、1時間の授業の流れが一目でわかる板書構造と、子どもの思考を揺さぶる中核発問の設計法をまとめた実践書が相次いで刊行されました。\n\n### 主な発出内容・研究成果の詳細\n[文部科学省 初等中等教育情報](https://www.mext.go.jp/a_menu/shotou/index.htm)および[CiNii Research 教育実践研究](https://cir.nii.ac.jp/)で公開された最新資料では、小学校現場における指導の質向上と児童の主体的な学びを支える具体的な手立てが整理されています。特に、単元を通した見通しづくりと根拠に基づいた表現活動の充実が共通の柱となっています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科トピックは「**社会科の「思考が見える板書」とゆさぶり発問の設計**」です。デジタル黒板の普及が進むなかでも、1時間の思考の軌跡を残す構造的板書の価値が再評価されています。 東洋館出版社・明治図書の実践研究では、社会科の板書を「事実（資料）」「予想・疑問」「わかったこと（まとめ）」の3領域に分けることでノートの質が高まると報告されています。 授業づくりのヒントとして、板書の右端に「今日のキーワード」を3つだけ残しておくと、振り返り記述が苦手な児童も自分の言葉でまとめやすくなります。\n\n### 小学校・教育現場への影響とポイント\n日々の授業準備の中で大きな負担をかけずに取り入れられる工夫を積み重ねることが、子どもたちの確かな資質・能力の育成につながります。学年会や校内研究でも、今回の知見を共有し自校の単元計画に活かすことが推奨されます。\n\n### まとめ\n行政の動向、大学の研究成果、教育出版社の実践知を継続的に参照することで、日々の授業と学級経営の引き出しを着実に広げることができます。", "char_count": 780, "sources": [{"org": "明治図書", "title": "明治図書 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-07"}, {"org": "東洋館出版社", "title": "東洋館出版社 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-07"}]}, {"id": "edu-sample-008", "date": "2026-12-06", "title": "【サンプル】千葉大・文科省の特別支援教育インクルーシブ授業デザインとUDL実践", "category": "児童指導・学級経営", "source_orgs": ["千葉大学", "文部科学省"], "lead": "通常学級に在籍する多様な特性の児童すべてが学びやすいユニバーサルデザイン（UDL）の授業設計と、通級指導教室との連携モデルに関する最新知見がまとまりました。", "highlights": ["すべての児童が参加できる社会科のユニバーサルデザイン授業", "千葉大学の授業研究では、歴史人物カードや色分け地図などの視覚的手がかりを全員に標準配布することで、支援が…", "社会科資料集の重要箇所を事前にデジタル教科書でハイライト提示するだけでも、情報処理の負担を大きく減らせま…"], "social_studies_spotlight": {"topic_title": "すべての児童が参加できる社会科のユニバーサルデザイン授業", "trend_summary": "漢字や資料の量が多い社会科では、読み上げ機能や視覚支援を取り入れたUDLの工夫が重視されています。", "research_finding": "千葉大学の授業研究では、歴史人物カードや色分け地図などの視覚的手がかりを全員に標準配布することで、支援が必要な児童だけでなく学級全体の理解度が向上しました。", "classroom_tip": "社会科資料集の重要箇所を事前にデジタル教科書でハイライト提示するだけでも、情報処理の負担を大きく減らせます。", "sources": [{"org": "千葉大学", "title": "すべての児童が参加できる社会科のユニバーサルデザイン授業（サンプル参照元）", "url": "https://cir.nii.ac.jp/"}]}, "body": "### 本日のトピック概要\n通常学級に在籍する多様な特性の児童すべてが学びやすいユニバーサルデザイン（UDL）の授業設計と、通級指導教室との連携モデルに関する最新知見がまとまりました。\n\n### 主な発出内容・研究成果の詳細\n[文部科学省 初等中等教育情報](https://www.mext.go.jp/a_menu/shotou/index.htm)および[CiNii Research 教育実践研究](https://cir.nii.ac.jp/)で公開された最新資料では、小学校現場における指導の質向上と児童の主体的な学びを支える具体的な手立てが整理されています。特に、単元を通した見通しづくりと根拠に基づいた表現活動の充実が共通の柱となっています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科トピックは「**すべての児童が参加できる社会科のユニバーサルデザイン授業**」です。漢字や資料の量が多い社会科では、読み上げ機能や視覚支援を取り入れたUDLの工夫が重視されています。 千葉大学の授業研究では、歴史人物カードや色分け地図などの視覚的手がかりを全員に標準配布することで、支援が必要な児童だけでなく学級全体の理解度が向上しました。 授業づくりのヒントとして、社会科資料集の重要箇所を事前にデジタル教科書でハイライト提示するだけでも、情報処理の負担を大きく減らせます。\n\n### 小学校・教育現場への影響とポイント\n日々の授業準備の中で大きな負担をかけずに取り入れられる工夫を積み重ねることが、子どもたちの確かな資質・能力の育成につながります。学年会や校内研究でも、今回の知見を共有し自校の単元計画に活かすことが推奨されます。\n\n### まとめ\n行政の動向、大学の研究成果、教育出版社の実践知を継続的に参照することで、日々の授業と学級経営の引き出しを着実に広げることができます。", "char_count": 778, "sources": [{"org": "千葉大学", "title": "千葉大学 関連資料・研究成果（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-06"}, {"org": "文部科学省", "title": "文部科学省 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-06"}]}, {"id": "edu-sample-009", "date": "2026-12-05", "title": "【サンプル】東京大の学習ログ分析による個別最適な学びと家庭学習の接続研究", "category": "ICT・GIGAスクール", "source_orgs": ["東京大学", "文部科学省"], "lead": "1人1台端末の学習履歴データを活用し、児童一人ひとりのつまずきを早期に把握して授業内支援と家庭学習をつなぐ実践研究が東京大学から発表されました。", "highlights": ["社会科の用語・地図知識の定着と探究時間の確保を両立するICT活用", "東京大学の分析では、都道府県名や歴史年表などの基礎確認を5分間のデジタルドリルで個別化することで、授業内…", "単元開始前の帯時間にデジタル白地図クイズを取り入れると、授業本編を「なぜ？」の追究に集中させられます。"], "social_studies_spotlight": {"topic_title": "社会科の用語・地図知識の定着と探究時間の確保を両立するICT活用", "trend_summary": "限られた社会科の授業時数の中で、基礎知識の定着と話し合い活動の時間をどう確保するかが現場の課題となっています。", "research_finding": "東京大学の分析では、都道府県名や歴史年表などの基礎確認を5分間のデジタルドリルで個別化することで、授業内の対話・探究時間を約20%増やせることが示されました。", "classroom_tip": "単元開始前の帯時間にデジタル白地図クイズを取り入れると、授業本編を「なぜ？」の追究に集中させられます。", "sources": [{"org": "東京大学", "title": "社会科の用語・地図知識の定着と探究時間の確保を両立するICT活用（サンプル参照元）", "url": "https://cir.nii.ac.jp/"}]}, "body": "### 本日のトピック概要\n1人1台端末の学習履歴データを活用し、児童一人ひとりのつまずきを早期に把握して授業内支援と家庭学習をつなぐ実践研究が東京大学から発表されました。\n\n### 主な発出内容・研究成果の詳細\n[文部科学省 初等中等教育情報](https://www.mext.go.jp/a_menu/shotou/index.htm)および[CiNii Research 教育実践研究](https://cir.nii.ac.jp/)で公開された最新資料では、小学校現場における指導の質向上と児童の主体的な学びを支える具体的な手立てが整理されています。特に、単元を通した見通しづくりと根拠に基づいた表現活動の充実が共通の柱となっています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科トピックは「**社会科の用語・地図知識の定着と探究時間の確保を両立するICT活用**」です。限られた社会科の授業時数の中で、基礎知識の定着と話し合い活動の時間をどう確保するかが現場の課題となっています。 東京大学の分析では、都道府県名や歴史年表などの基礎確認を5分間のデジタルドリルで個別化することで、授業内の対話・探究時間を約20%増やせることが示されました。 授業づくりのヒントとして、単元開始前の帯時間にデジタル白地図クイズを取り入れると、授業本編を「なぜ？」の追究に集中させられます。\n\n### 小学校・教育現場への影響とポイント\n日々の授業準備の中で大きな負担をかけずに取り入れられる工夫を積み重ねることが、子どもたちの確かな資質・能力の育成につながります。学年会や校内研究でも、今回の知見を共有し自校の単元計画に活かすことが推奨されます。\n\n### まとめ\n行政の動向、大学の研究成果、教育出版社の実践知を継続的に参照することで、日々の授業と学級経営の引き出しを着実に広げることができます。", "char_count": 780, "sources": [{"org": "東京大学", "title": "東京大学 関連資料・研究成果（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-05"}, {"org": "文部科学省", "title": "文部科学省 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-05"}]}, {"id": "edu-sample-010", "date": "2026-12-04", "title": "【サンプル】文科省の教員働き方改革進捗調査と校務DX・AI活用による時間創出事例", "category": "教員・働き方改革", "source_orgs": ["文部科学省", "明治図書"], "lead": "文部科学省の最新調査で校務DXの導入状況が公表され、欠席連絡のデジタル化や評価所見の下書き支援など、小学校現場での具体的な業務削減事例が共有されました。", "highlights": ["社会科の地域見学・校外学習の計画準備を効率化する校務DX", "明治図書の実践報告では、地域見学先の連絡票・安全確認チェックリスト・ワークシートを学年クラウドでテンプレ…", "今年度実施した社会科見学の連絡先やタイムスケジュールを1枚の共有シートに残しておくと、翌年度の引き継ぎが…"], "social_studies_spotlight": {"topic_title": "社会科の地域見学・校外学習の計画準備を効率化する校務DX", "trend_summary": "社会科のスーパーマーケット見学や工場見学の調整業務は、小学校教員にとって負担が大きい業務の一つです。", "research_finding": "明治図書の実践報告では、地域見学先の連絡票・安全確認チェックリスト・ワークシートを学年クラウドでテンプレート共有することで、準備時間を半減させた事例が紹介されています。", "classroom_tip": "今年度実施した社会科見学の連絡先やタイムスケジュールを1枚の共有シートに残しておくと、翌年度の引き継ぎが劇的に楽になります。", "sources": [{"org": "文部科学省", "title": "社会科の地域見学・校外学習の計画準備を効率化する校務DX（サンプル参照元）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm"}]}, "body": "### 本日のトピック概要\n文部科学省の最新調査で校務DXの導入状況が公表され、欠席連絡のデジタル化や評価所見の下書き支援など、小学校現場での具体的な業務削減事例が共有されました。\n\n### 主な発出内容・研究成果の詳細\n[文部科学省 初等中等教育情報](https://www.mext.go.jp/a_menu/shotou/index.htm)および[CiNii Research 教育実践研究](https://cir.nii.ac.jp/)で公開された最新資料では、小学校現場における指導の質向上と児童の主体的な学びを支える具体的な手立てが整理されています。特に、単元を通した見通しづくりと根拠に基づいた表現活動の充実が共通の柱となっています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科トピックは「**社会科の地域見学・校外学習の計画準備を効率化する校務DX**」です。社会科のスーパーマーケット見学や工場見学の調整業務は、小学校教員にとって負担が大きい業務の一つです。 明治図書の実践報告では、地域見学先の連絡票・安全確認チェックリスト・ワークシートを学年クラウドでテンプレート共有することで、準備時間を半減させた事例が紹介されています。 授業づくりのヒントとして、今年度実施した社会科見学の連絡先やタイムスケジュールを1枚の共有シートに残しておくと、翌年度の引き継ぎが劇的に楽になります。\n\n### 小学校・教育現場への影響とポイント\n日々の授業準備の中で大きな負担をかけずに取り入れられる工夫を積み重ねることが、子どもたちの確かな資質・能力の育成につながります。学年会や校内研究でも、今回の知見を共有し自校の単元計画に活かすことが推奨されます。\n\n### まとめ\n行政の動向、大学の研究成果、教育出版社の実践知を継続的に参照することで、日々の授業と学級経営の引き出しを着実に広げることができます。", "char_count": 791, "sources": [{"org": "文部科学省", "title": "文部科学省 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-04"}, {"org": "明治図書", "title": "明治図書 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-04"}]}, {"id": "edu-sample-011", "date": "2026-12-03", "title": "【サンプル】筑波大の小学校3年「まちたんけん・地域地図づくり」と空間認識の発達研究", "category": "社会科・公民・地域", "source_orgs": ["筑波大学", "東京書籍"], "lead": "小学校3年生で初めて社会科を学ぶ児童を対象に、身近な地域を歩いて白地図にまとめる活動が空間認識力と地域への愛着をどう育むかを検証した研究が公表されました。", "highlights": ["3年社会科「わたしたちのまち」と子どもの空間認識の育ち", "筑波大学の研究では、屋上や高い場所から見た景色と航空写真・地図記号を対応づける段階的指導を行うことで、方…", "まちたんけんの写真をデジタル地図上にピン留めしてクラス全員で共有すると、住宅地と商業地の違いが一目でわか…"], "social_studies_spotlight": {"topic_title": "3年社会科「わたしたちのまち」と子どもの空間認識の育ち", "trend_summary": "生活科から社会科へ接続する3年生の地域学習では、土地利用の違いに気づかせる導入設計が重要視されています。", "research_finding": "筑波大学の研究では、屋上や高い場所から見た景色と航空写真・地図記号を対応づける段階的指導を行うことで、方位と土地利用の理解が飛躍的に高まることが確認されました。", "classroom_tip": "まちたんけんの写真をデジタル地図上にピン留めしてクラス全員で共有すると、住宅地と商業地の違いが一目でわかります。", "sources": [{"org": "筑波大学", "title": "3年社会科「わたしたちのまち」と子どもの空間認識の育ち（サンプル参照元）", "url": "https://cir.nii.ac.jp/"}]}, "body": "### 本日のトピック概要\n小学校3年生で初めて社会科を学ぶ児童を対象に、身近な地域を歩いて白地図にまとめる活動が空間認識力と地域への愛着をどう育むかを検証した研究が公表されました。\n\n### 主な発出内容・研究成果の詳細\n[文部科学省 初等中等教育情報](https://www.mext.go.jp/a_menu/shotou/index.htm)および[CiNii Research 教育実践研究](https://cir.nii.ac.jp/)で公開された最新資料では、小学校現場における指導の質向上と児童の主体的な学びを支える具体的な手立てが整理されています。特に、単元を通した見通しづくりと根拠に基づいた表現活動の充実が共通の柱となっています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科トピックは「**3年社会科「わたしたちのまち」と子どもの空間認識の育ち**」です。生活科から社会科へ接続する3年生の地域学習では、土地利用の違いに気づかせる導入設計が重要視されています。 筑波大学の研究では、屋上や高い場所から見た景色と航空写真・地図記号を対応づける段階的指導を行うことで、方位と土地利用の理解が飛躍的に高まることが確認されました。 授業づくりのヒントとして、まちたんけんの写真をデジタル地図上にピン留めしてクラス全員で共有すると、住宅地と商業地の違いが一目でわかります。\n\n### 小学校・教育現場への影響とポイント\n日々の授業準備の中で大きな負担をかけずに取り入れられる工夫を積み重ねることが、子どもたちの確かな資質・能力の育成につながります。学年会や校内研究でも、今回の知見を共有し自校の単元計画に活かすことが推奨されます。\n\n### まとめ\n行政の動向、大学の研究成果、教育出版社の実践知を継続的に参照することで、日々の授業と学級経営の引き出しを着実に広げることができます。", "char_count": 783, "sources": [{"org": "筑波大学", "title": "筑波大学 関連資料・研究成果（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-03"}, {"org": "東京書籍", "title": "東京書籍 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-03"}]}, {"id": "edu-sample-012", "date": "2026-12-02", "title": "【サンプル】東京学芸大・文科省のESD（持続可能な開発のための教育）とSDGs単元実践", "category": "学習指導要領・教育課程", "source_orgs": ["東京学芸大学", "文部科学省", "東洋館出版社"], "lead": "持続可能な社会づくりに向けた教育（ESD）を小学校の社会科・理科・総合的な学習の時間で横断的に展開するためのカリキュラムモデルと実践事例が公開されました。", "highlights": ["5年社会科「工業・環境」とSDGsをつなぐESDカリキュラム", "東京学芸大学の研究では、地球規模の課題を地域の具体事例（地元のごみ処理や再エネの取り組み）に引き寄せて探…", "給食の食材の産地を日本地図にプロットする導入活動は、食料生産と環境・輸送の課題を身近に考える絶好のきっか…"], "social_studies_spotlight": {"topic_title": "5年社会科「工業・環境」とSDGsをつなぐESDカリキュラム", "trend_summary": "気候変動や資源循環といった地球規模の課題を、身近な食料生産や工業生産と結びつけて学ぶESD実践が拡充しています。", "research_finding": "東京学芸大学の研究では、地球規模の課題を地域の具体事例（地元のごみ処理や再エネの取り組み）に引き寄せて探究する単元構成が、児童の行動変容を促す鍵であると報告されました。", "classroom_tip": "給食の食材の産地を日本地図にプロットする導入活動は、食料生産と環境・輸送の課題を身近に考える絶好のきっかけになります。", "sources": [{"org": "東京学芸大学", "title": "5年社会科「工業・環境」とSDGsをつなぐESDカリキュラム（サンプル参照元）", "url": "https://cir.nii.ac.jp/"}]}, "body": "### 本日のトピック概要\n持続可能な社会づくりに向けた教育（ESD）を小学校の社会科・理科・総合的な学習の時間で横断的に展開するためのカリキュラムモデルと実践事例が公開されました。\n\n### 主な発出内容・研究成果の詳細\n[文部科学省 初等中等教育情報](https://www.mext.go.jp/a_menu/shotou/index.htm)および[CiNii Research 教育実践研究](https://cir.nii.ac.jp/)で公開された最新資料では、小学校現場における指導の質向上と児童の主体的な学びを支える具体的な手立てが整理されています。特に、単元を通した見通しづくりと根拠に基づいた表現活動の充実が共通の柱となっています。\n\n### 【毎回特集】社会科の注目トピックと研究成果\n今回の社会科トピックは「**5年社会科「工業・環境」とSDGsをつなぐESDカリキュラム**」です。気候変動や資源循環といった地球規模の課題を、身近な食料生産や工業生産と結びつけて学ぶESD実践が拡充しています。 東京学芸大学の研究では、地球規模の課題を地域の具体事例（地元のごみ処理や再エネの取り組み）に引き寄せて探究する単元構成が、児童の行動変容を促す鍵であると報告されました。 授業づくりのヒントとして、給食の食材の産地を日本地図にプロットする導入活動は、食料生産と環境・輸送の課題を身近に考える絶好のきっかけになります。\n\n### 小学校・教育現場への影響とポイント\n日々の授業準備の中で大きな負担をかけずに取り入れられる工夫を積み重ねることが、子どもたちの確かな資質・能力の育成につながります。学年会や校内研究でも、今回の知見を共有し自校の単元計画に活かすことが推奨されます。\n\n### まとめ\n行政の動向、大学の研究成果、教育出版社の実践知を継続的に参照することで、日々の授業と学級経営の引き出しを着実に広げることができます。", "char_count": 797, "sources": [{"org": "東京学芸大学", "title": "東京学芸大学 関連資料・研究成果（サンプル）", "url": "https://cir.nii.ac.jp/", "published": "2026-12-02"}, {"org": "文部科学省", "title": "文部科学省 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-02"}, {"org": "東洋館出版社", "title": "東洋館出版社 関連資料・研究成果（サンプル）", "url": "https://www.mext.go.jp/a_menu/shotou/index.htm", "published": "2026-12-02"}]}];
+    const ITEMS_PER_PAGE = 10;
 
     const TOPIC_KEYWORDS = [
+      "社会科", "歴史", "地理", "公民", "主権者", "地域学習", "まちたんけん", "地図", "防災", "SDGs", "ESD",
       "学習指導要領", "教育課程", "探究", "評価", "ルーブリック", "デジタル教科書",
       "教科書", "GIGA", "端末", "生成AI", "ICT", "情報モラル", "クラウド",
       "不登校", "いじめ", "生徒指導", "チーム学校", "校内教育支援センター",
-      "スクールカウンセラー", "働き方改革", "教職員", "教員", "特別支援",
-      "全国学力", "学力", "道徳", "外国語", "英語", "食育", "学校保健",
+      "働き方改革", "教職員", "教員", "特別支援", "全国学力", "学力",
       "筑波大学", "千葉大学", "東京大学", "東京学芸大学",
       "東京書籍", "明治図書", "光村図書", "東洋館出版社",
-      "学級経営", "心理的安全性", "単元計画", "メタ認知", "地域連携"
+      "学級経営", "心理的安全性", "単元計画", "メタ認知", "地域連携", "板書"
     ];
 
     let allArticles = [];
     let currentCategory = "すべて";
     let currentOrg = "すべて";
     let searchQuery = "";
+    let currentPage = 1;
     let activeArticle = null;
-    let bookmarks = new Set(JSON.parse(localStorage.getItem("edu_all_in_one_bookmarks") || "[]"));
+    let bookmarks = new Set(JSON.parse(localStorage.getItem("edu_all_in_one_v2_bookmarks") || "[]"));
 
     function escapeHtml(str) {
       return String(str || "")
@@ -743,7 +1018,8 @@
     }
 
     function extractArticleKeywords(article) {
-      const text = `${article.title || ""} ${article.lead || ""} ${(article.highlights || []).join(" ")} ${article.body || ""}`;
+      const ss = article.social_studies_spotlight || {};
+      const text = `${article.title || ""} ${article.lead || ""} ${ss.topic_title || ""} ${ss.research_finding || ""} ${article.body || ""}`;
       const found = new Set();
       for (const kw of TOPIC_KEYWORDS) {
         if (text.includes(kw)) found.add(kw);
@@ -761,9 +1037,7 @@
           let score = 0;
           const matchedKws = [];
 
-          if (a.category === target.category) {
-            score += 3;
-          }
+          if (a.category === target.category) score += 3;
 
           const kws = extractArticleKeywords(a);
           for (const kw of targetKws) {
@@ -785,8 +1059,49 @@
       return candidates.slice(0, maxCount);
     }
 
+    function renderLatestSocialSpotlight() {
+      const banner = document.getElementById("socialSpotlightBanner");
+      const latestWithSocial = allArticles.find((a) => a.social_studies_spotlight && a.social_studies_spotlight.topic_title);
+      if (!latestWithSocial) {
+        banner.style.display = "none";
+        return;
+      }
+
+      const ss = latestWithSocial.social_studies_spotlight;
+      banner.style.display = "block";
+      banner.innerHTML = `
+        <div class="social-spotlight-header">
+          <span class="social-pill">🌍 毎回特集：本日の社会科トピック＆研究成果</span>
+          <span style="font-size:12px;color:#365314;font-weight:800;background:#ffffff;padding:3px 10px;border-radius:999px;">配信日: ${escapeHtml(latestWithSocial.date)}</span>
+        </div>
+        <h2>${escapeHtml(ss.topic_title)}</h2>
+        <div class="social-grid">
+          <div class="social-col">
+            <strong>📰 社会科の最新話題</strong><br>
+            ${escapeHtml(ss.trend_summary)}
+          </div>
+          <div class="social-col">
+            <strong>🎓 社会科の研究成果</strong><br>
+            ${escapeHtml(ss.research_finding)}
+          </div>
+          <div class="social-col">
+            <strong>💡 明日の授業ヒント</strong><br>
+            ${escapeHtml(ss.classroom_tip)}
+          </div>
+        </div>
+        <div class="social-banner-footer">
+          <span style="color:#365314;font-weight:700;">✨ 毎日のレポートに必ず「社会科の話題・研究成果」が収録されます</span>
+          <button class="social-open-btn" id="openLatestSocialBtn">この回の詳細レポートを読む →</button>
+        </div>
+      `;
+
+      document.getElementById("openLatestSocialBtn").addEventListener("click", () => {
+        openModal(latestWithSocial);
+      });
+    }
+
     function saveBookmarks() {
-      localStorage.setItem("edu_all_in_one_bookmarks", JSON.stringify([...bookmarks]));
+      localStorage.setItem("edu_all_in_one_v2_bookmarks", JSON.stringify([...bookmarks]));
     }
 
     function toggleBookmark(id, e) {
@@ -811,6 +1126,40 @@
       btn.classList.toggle("active", isSaved);
     }
 
+    function renderPagination(totalItems, totalPages) {
+      const wrap = document.getElementById("paginationWrap");
+      const container = document.getElementById("pagination");
+      const info = document.getElementById("pageInfo");
+
+      if (totalItems <= ITEMS_PER_PAGE) {
+        wrap.style.display = "none";
+        return;
+      }
+
+      wrap.style.display = "flex";
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE + 1;
+      const endIdx = Math.min(currentPage * ITEMS_PER_PAGE, totalItems);
+      info.textContent = `全${totalItems}件中 ${startIdx}〜${endIdx}件を表示（${currentPage} / ${totalPages}ページ）`;
+
+      let buttonsHtml = `<button class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>← 前へ</button>`;
+      for (let p = 1; p <= totalPages; p++) {
+        buttonsHtml += `<button class="page-btn ${p === currentPage ? "active" : ""}" data-page="${p}">${p}</button>`;
+      }
+      buttonsHtml += `<button class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>次へ →</button>`;
+
+      container.innerHTML = buttonsHtml;
+      container.querySelectorAll(".page-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetPage = Number(btn.getAttribute("data-page"));
+          if (targetPage >= 1 && targetPage <= totalPages && targetPage !== currentPage) {
+            currentPage = targetPage;
+            renderGrid();
+            document.getElementById("listTopAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    }
+
     function renderGrid() {
       const grid = document.getElementById("articleGrid");
       const q = searchQuery.trim().toLowerCase();
@@ -828,20 +1177,31 @@
         }
 
         if (!q) return true;
+        const ss = a.social_studies_spotlight || {};
         const srcText = (a.sources || []).map((s) => `${s.org || ""} ${s.title || ""}`).join(" ");
         const hlText = (a.highlights || []).join(" ");
-        const haystack = `${a.title} ${a.lead} ${a.body} ${hlText} ${srcText}`.toLowerCase();
+        const haystack = `${a.title} ${a.lead} ${a.body} ${hlText} ${srcText} ${ss.topic_title || ""} ${ss.trend_summary || ""} ${ss.research_finding || ""}`.toLowerCase();
         return haystack.includes(q);
       });
 
-      document.getElementById("articleCount").textContent = `表示件数: ${filtered.length}件（全${allArticles.length}件）`;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">条件に一致するレポートがありません。別の分野・情報源やキーワードをお試しください。</div>`;
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
+
+      document.getElementById("articleCount").textContent =
+        filtered.length > ITEMS_PER_PAGE
+          ? `📄 該当件数: ${filtered.length}件（${currentPage}/${totalPages}ページ目）`
+          : `📄 表示件数: ${filtered.length}件（全${allArticles.length}件）`;
+
+      if (pageItems.length === 0) {
+        grid.innerHTML = `<div class="empty-state">条件に一致するレポートがありません。別の分野・情報源やキーワードをお試しください 🌿</div>`;
+        renderPagination(0, 1);
         return;
       }
 
-      grid.innerHTML = filtered.map((article) => {
+      grid.innerHTML = pageItems.map((article) => {
         const saved = bookmarks.has(article.id);
         const orgs = getArticleOrgs(article);
         const srcCount = (article.sources || []).length;
@@ -849,8 +1209,9 @@
         const orgHtml = orgs.length > 0
           ? `<div class="org-tags">${orgs.map((o) => `<span class="org-tag" data-org="${escapeHtml(o)}">${escapeHtml(o)}</span>`).join("")}</div>`
           : "";
-        const hlHtml = (article.highlights || []).length > 0
-          ? `<ul class="card-highlights">${article.highlights.slice(0, 2).map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
+        const ss = article.social_studies_spotlight;
+        const ssMiniHtml = ss && ss.topic_title
+          ? `<div class="card-social-mini"><strong>🌍 社会科特集:</strong>${escapeHtml(ss.topic_title)}</div>`
           : "";
 
         return `
@@ -862,7 +1223,7 @@
             ${orgHtml}
             <h2>${escapeHtml(article.title)}</h2>
             <p class="card-lead">${escapeHtml(article.lead)}</p>
-            ${hlHtml}
+            ${ssMiniHtml}
             <div class="card-footer">
               <span>参照元: ${srcCount}件 ／ 約${charCount}字</span>
               <button class="bookmark-btn ${saved ? "saved" : ""}" data-bookmark="${escapeHtml(article.id)}" title="ブックマーク">
@@ -886,6 +1247,8 @@
           toggleBookmark(btn.getAttribute("data-bookmark"), e);
         });
       });
+
+      renderPagination(filtered.length, totalPages);
     }
 
     function openModal(article) {
@@ -897,6 +1260,16 @@
 
       const orgHtml = orgs.length > 0
         ? `<div class="org-tags" style="margin-top:10px;">${orgs.map((o) => `<span class="org-tag" data-org="${escapeHtml(o)}">${escapeHtml(o)}</span>`).join("")}</div>`
+        : "";
+
+      const ss = article.social_studies_spotlight;
+      const modalSocialHtml = ss && ss.topic_title
+        ? `<div class="modal-social-box">
+             <h4>🌍 今号の社会科トピック＆研究成果：${escapeHtml(ss.topic_title)}</h4>
+             <p><strong>【話題】</strong> ${escapeHtml(ss.trend_summary)}</p>
+             <p><strong>【研究成果】</strong> ${escapeHtml(ss.research_finding)}</p>
+             <p><strong>【授業のヒント】</strong> ${escapeHtml(ss.classroom_tip)}</p>
+           </div>`
         : "";
 
       const hlBox = (article.highlights || []).length > 0
@@ -911,7 +1284,7 @@
             <li>
               ${s.org ? `<span class="org-tag" data-org="${escapeHtml(s.org)}">${escapeHtml(s.org)}</span>` : ""}
               <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)} ↗</a>
-              ${s.published ? `<span style="color:#64748b;font-size:12px;">（${escapeHtml(s.published)}）</span>` : ""}
+              ${s.published ? `<span style="color:#4b7059;font-size:12px;">（${escapeHtml(s.published)}）</span>` : ""}
             </li>
           `).join("")}</ul>`
         : "<p>参照元リンクなし</p>";
@@ -948,6 +1321,7 @@
         ${orgHtml}
         <h2 class="modal-title">${escapeHtml(article.title)}</h2>
         <div class="modal-lead">${escapeHtml(article.lead)}</div>
+        ${modalSocialHtml}
         ${hlBox}
         <div class="article-body">${renderMarkdown(article.body)}</div>
         <div class="source-box">
@@ -989,17 +1363,19 @@
       } catch (err) {
         allArticles = FALLBACK_ARTICLES;
         banner.style.display = "block";
-        banner.textContent = "現在プレビューモードで初期サンプルレポートを表示しています。GitHub Pagesで公開すると、毎日19:00に自動更新される articles.json が読み込まれます。";
+        banner.textContent = "🌱 現在プレビューモードで初期サンプル12件（1〜2ページ）を表示しています。GitHub Pagesで公開すると、毎日19:00に自動更新される articles.json が読み込まれます。";
       }
 
       if (allArticles.length > 0) {
-        document.getElementById("lastUpdated").textContent = `最終更新: ${allArticles[0].date || "-"}`;
+        document.getElementById("lastUpdated").textContent = `🕒 最終更新: ${allArticles[0].date || "-"}`;
       }
+      renderLatestSocialSpotlight();
       renderGrid();
     }
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
       searchQuery = e.target.value;
+      currentPage = 1;
       renderGrid();
     });
 
@@ -1009,6 +1385,7 @@
       document.querySelectorAll("#categoryFilters .filter-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       currentCategory = btn.getAttribute("data-category");
+      currentPage = 1;
       renderGrid();
     });
 
@@ -1018,6 +1395,7 @@
       document.querySelectorAll("#orgFilters .org-filter-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       currentOrg = btn.getAttribute("data-org");
+      currentPage = 1;
       renderGrid();
     });
 
@@ -1045,8 +1423,12 @@
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
       if (!activeArticle) return;
+      const ss = activeArticle.social_studies_spotlight;
+      const ssStr = ss && ss.topic_title
+        ? `\n【社会科トピック＆研究成果】${ss.topic_title}\n話題: ${ss.trend_summary}\n研究成果: ${ss.research_finding}\n授業ヒント: ${ss.classroom_tip}\n`
+        : "";
       const sourcesStr = (activeArticle.sources || []).map((s) => `- [${s.org || ""}] ${s.title}: ${s.url}`).join("\n");
-      const text = `${activeArticle.title}\n（配信日: ${activeArticle.date}）\n\n${activeArticle.lead}\n\n${activeArticle.body}\n\n【参照元】\n${sourcesStr}`;
+      const text = `${activeArticle.title}\n（配信日: ${activeArticle.date}）\n\n${activeArticle.lead}${ssStr}\n${activeArticle.body}\n\n【参照元】\n${sourcesStr}`;
       try {
         await navigator.clipboard.writeText(text);
         const btn = document.getElementById("copyBtn");
