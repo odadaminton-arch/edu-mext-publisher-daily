@@ -1,0 +1,39 @@
+name: Daily Elementary Education & Social Studies Digest
+
+on:
+  schedule:
+    # UTC 10:00 = 日本時間(JST) 毎日 19:00（1日1回実行）
+    - cron: '0 10 * * *'
+  workflow_dispatch: # GitHub画面から手動テスト実行できるようにする設定
+
+permissions:
+  contents: write # リポジトリ内の articles.json を自動更新するための権限
+
+jobs:
+  update-edu-digest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: リポジトリのコードを取得
+        uses: actions/checkout@v4
+
+      - name: Pythonのセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: ライブラリのインストール
+        run: pip install -r requirements.txt
+
+      - name: 文科省・4大学・教育出版社・社会科特集の収集＆1500字要約を実行
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/fetch_and_summarize.py
+
+      - name: 更新された articles.json を自動保存
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add articles.json
+          git diff --staged --quiet || git commit -m "chore: 初等教育＆社会科デイリーレポートを自動更新"
+          git push
