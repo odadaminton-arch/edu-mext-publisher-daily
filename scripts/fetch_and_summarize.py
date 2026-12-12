@@ -19,7 +19,7 @@ MAX_MEXT_ITEMS_PER_DAY = 2           # 1日の要約に含める文科省情報�
 MAX_PUBLISHER_ITEMS_PER_DAY = 2      # 1日の要約に含める出版社情報の最大件数
 MAX_UNIVERSITY_ITEMS_PER_DAY = 3     # 1日の要約に含める4大学研究成果の最大件数
 MAX_SOCIAL_STUDIES_ITEMS_PER_DAY = 2 # 毎回必ず収集する「社会科」専用枠の最大件数
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 # 1. 文部科学省の公式フィード・新着ページ
 MEXT_RSS_URLS = [
